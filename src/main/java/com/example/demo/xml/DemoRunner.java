@@ -1,17 +1,18 @@
 package com.example.demo.xml;
 
-import org.springframework.beans.factory.InitializingBean;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
-public class DemoRunner implements InitializingBean {
-    private Store store;
+@Component
+public class DemoRunner implements CommandLineRunner {
+    private final Store store;
 
-    // setter DI
-    public void setStore(Store store) {
+    public DemoRunner(Store store) {
         this.store = store;
     }
 
     @Override
-    public void afterPropertiesSet() {
+    public void run(String... args) {
         store.printDemo();
     }
 }

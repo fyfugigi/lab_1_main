@@ -1,10 +1,16 @@
 package com.example.demo.xml;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
 public class OrderManager {
     private PaymentGateway paymentGateway;
 
-    // DI через setter
-    public void setPaymentGateway(PaymentGateway paymentGateway) {
+    // Автоматично підключає залежність через сеттер
+    @Autowired
+    public void setPaymentGateway(@Qualifier("monoGateway") PaymentGateway paymentGateway) {
         this.paymentGateway = paymentGateway;
     }
 
