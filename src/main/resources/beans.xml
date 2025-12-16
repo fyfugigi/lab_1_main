@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Підтягуємо значення з properties -->
+    <context:property-placeholder location="classpath:beans.properties"/>
+
+    <!-- ===== РІВЕНЬ 3 (найглибший) ===== -->
+    <bean id="paymentGateway" class="com.example.demo.xml.PaymentGateway">
+        <!-- DI через constructor -->
+        <constructor-arg value="${payment.provider}"/>
+        <constructor-arg value="${payment.apiKey}"/>
+        <!-- DI через setter -->
+        <property name="currency" value="${payment.currency}"/>
+    </bean>
+
+    <!-- ===== РІВЕНЬ 2 ===== -->
+    <bean id="orderManager" class="com.example.demo.xml.OrderManager">
+        <!-- DI через setter -->
+        <property name="paymentGateway" ref="paymentGateway"/>
+    </bean>
+
+    <!-- ===== РІВЕНЬ 1 ===== -->
+    <bean id="store" class="com.example.demo.xml.Store">
+        <!-- DI через constructor -->
+        <constructor-arg value="${store.name}"/>
+        <constructor-arg ref="orderManager"/>
+
+        <!-- DI через setter -->
+        <property name="city" value="${store.city}"/>
+    </bean>
+
+    <!-- Бін, який запуститься при старті додатку і покаже, що все працює -->
+    <bean id="demoRunner" class="com.example.demo.xml.DemoRunner">
+        <property name="store" ref="store"/>
+    </bean>
+
+</beans>
